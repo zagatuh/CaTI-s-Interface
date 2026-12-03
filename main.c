@@ -97,10 +97,20 @@ int main() {
     printf("###################################################\n");
     printf("###             BEM VINDO AO CATI'S!            ###\n");
     printf("###################################################\n");
-    
-    printf("\nPrimeiramente, digite o número de jogadores: ");
+    printf("\n");
+    printf("Primeiramente, digite o número de jogadores: ");
     int qtdJog;
     scanf("%d", &qtdJog);
+    
+    if(qtdJog == 1) {
+        printf("O minímo de jogadores é 2!");
+        return -1;
+    }
+    
+    if(qtdJog > 6) {
+        printf("O limite são 6 jogadores!");
+        return -1;
+    }
     
     char jogadores[qtdJog][TAM_NOME];
     
@@ -140,11 +150,25 @@ int main() {
         morreu(vidaJog, opcao);
         
         if(temVencedor(vidaJog, qtdJog)) {
-            printf("Temos um vencedor!");
+            printf("Temos um vencedor!\n");
+            printf(
+            "⠀⠀⠀⠀⣠⠤⠤⣄⣠⣤⣤⡤⠤⠤⠤⠤⠤⠤⠤⣤⣠⠒⠒⠲⣄⠀⠀⠀⠀⠀\n"
+            "⠀⠀⠀⡜⢁⡶⠶⢤⡇⠀⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉⠳⠒⠲⡄⠘⡆⠀⠀⠀⠀\n"
+            "⠀⠀⠀⡇⢸⠀⠀⠀⡃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⢹⠀⢸⠀⠀\n"
+            "⠀⠀⠀⢧⠘⣆⠀⠀⡇⠀⠀⠀ WINNER⠀⠀⠀⢰⠇⠀⢠⠇⢰⠃⠀⠀\n"
+            "⠀⠀⠀⠈⢦⡘⠦⣀⠹⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡞⣀⡜⠀⡸⠁⠀⠀⠀\n"
+            "⠀⠀⠀⠀⠀⠙⠦⣌⡙⠻⣄⠀⠀⠀⠀⠀⠀⠀⠀⣠⠞⠋⣁⡴⠚⠁⠀⠀⠀⠀\n"
+            "⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠚⠳⣄⠀⠀⠀⠀⣠⠖⠓⠋⠉⠀⠀⠀⠀⠀⠀⠀⠀\n"
+            "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢳⡀⠀⡼⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n"
+            "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡇⠸⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n"
+            "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡜⠀⠀⢳⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n"
+            "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣞⣀⣀⣀⣀⣳⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n"
+            "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⠉⠉⠉⠉⠉⠉⢹⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n"
+            "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡷⠤⠤⠤⠤⠤⠤⠼⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n"
+            "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠓⠒⠒⠒⠒⠒⠒⠒⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀\n"
+            );
             break;
         }
-        
-        
     }
 
     return 0;
